@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANAD - سند</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111827;color:#fff;font-family:Arial,sans-serif}
+.app{max-width:460px;margin:auto;padding:24px 16px}
+.logo{text-align:center;color:#35d6c2;font-size:38px;font-weight:bold;margin:35px 0 8px}
+.sub{text-align:center;color:#aaa;margin-bottom:30px}
+.card{background:#1e293b;padding:20px;border-radius:18px}
+h2{text-align:center;color:#35d6c2}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #475569;border-radius:10px;background:#111827;color:white;font-size:16px}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:10px;background:#16b8a6;color:#071b20;font-size:17px;font-weight:bold}
+button.secondary{background:#334155;color:white}
+#status{text-align:center;color:#fbbf24;margin-top:15px;line-height:1.7}
+#home{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="logo">SANAD</div>
+<div class="sub">سَنَد — مجتمع يجمعنا</div>
+
+<div class="card" id="auth">
+<h2>إنشاء حساب أو تسجيل الدخول</h2>
+<input id="name" placeholder="اسمك">
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button id="register">إنشاء حساب</button>
+<button id="login" class="secondary">تسجيل الدخول</button>
+<div id="status">أهلاً بك في سند ❤️</div>
+</div>
+
+<div class="card" id="home">
+<h2>أهلاً بك في سَنَد ❤️</h2>
+<p id="welcome"></p>
+<p>تم تسجيل دخولك بنجاح.</p>
+<button class="secondary" id="logout">تسجيل الخروج</button>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, onAuthStateChanged,
+ signOut, updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+ getFirestore, doc, setDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBOdTv6H4xKVlCuPnfXV22u26IWUuILPEU",
+ authDomain: "sanad-3970a.firebaseapp.com",
+ projectId: "sanad-3970a",
+ storageBucket: "sanad-3970a.firebasestorage.app",
+ messagingSenderId: "271383228365",
+ appId: "1:271383228365:web:4116f0a047873e6caade84",
+ measurementId: "G-RLGKWWKZJY"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const status = document.getElementById("status");
+const showMessage = (message) => status.textContent = message;
+
+document.getElementById("register").onclick = async () => {
+ const name = document.getElementById("name").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ if (!name || !email || password.length < 6) {
+  showMessage("اكتب الاسم والبريد وكلمة مرور من 6 أحرف على الأقل");
+  return;
+ }
+ try {
+  showMessage("جاري إنشاء الحساب...");
+  const result = await createUserWithEmailAndPassword(auth,email,password);
+  await updateProfile(result.user,{displayName:name});
+  await setDoc(doc(db,"users",result.user.uid),{
+   name,email,createdAt:serverTimestamp()
+  });
+  showMessage("تم إنشاء الحساب بنجاح ❤️");
+ } catch(error) {
+  showMessage("حدث خطأ: "+error.message);
+ }
+};
+
+document.getElementById("login").onclick = async () => {
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ try {
+  showMessage("جاري تسجيل الدخول...");
+  await signInWithEmailAndPassword(auth,email,password);
+ } catch(error) {
+  showMessage("تعذر الدخول: "+error.message);
+ }
+};
+
+document.getElementById("logout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth,user => {
+ document.getElementById("auth").style.display = user ? "none" : "block";
+ document.getElementById("home").style.display = user ? "block" : "none";
+ if(user) document.getElementById("welcome").textContent =
+  "مرحباً "+(user.displayName || user.email);
+});
+</script>
+</body>
+</html>

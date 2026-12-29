@@ -1,116 +1,63 @@
-
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SANAD - سند</title>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><title>سَنَد | SANAD</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#111827;color:#fff;font-family:Arial,sans-serif}
-.app{max-width:460px;margin:auto;padding:24px 16px}
-.logo{text-align:center;color:#35d6c2;font-size:38px;font-weight:bold;margin:35px 0 8px}
-.sub{text-align:center;color:#aaa;margin-bottom:30px}
-.card{background:#1e293b;padding:20px;border-radius:18px}
-h2{text-align:center;color:#35d6c2}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #475569;border-radius:10px;background:#111827;color:white;font-size:16px}
-button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:10px;background:#16b8a6;color:#071b20;font-size:17px;font-weight:bold}
-button.secondary{background:#334155;color:white}
-#status{text-align:center;color:#fbbf24;margin-top:15px;line-height:1.7}
-#home{display:none}
-</style>
-</head>
-<body>
-<div class="app">
-<div class="logo">SANAD</div>
-<div class="sub">سَنَد — مجتمع يجمعنا</div>
+:root{--bg:#101522;--p:#1b263a;--p2:#26354d;--t:#22d3c5;--o:#ff9d4d;--w:#f4f7fb;--m:#9eacc1;--l:#34435a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--w);font-family:system-ui,Tahoma,Arial;padding-bottom:78px}.app{max-width:720px;margin:auto}header{position:sticky;top:0;background:#111a2bf2;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--l);padding:12px 15px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:900}.logo{display:inline-grid;place-items:center;background:var(--t);color:#08242a;border-radius:12px;width:38px;height:38px;margin-left:8px}.coins{background:#293951;border-radius:20px;padding:8px 12px;color:#ffe0a1}main{padding:14px}.page{display:none}.page.active{display:block}.hero{padding:19px;border-radius:20px;background:linear-gradient(130deg,#14545b,#29334c,#68402f);margin-bottom:14px}.muted,small{color:var(--m)}.card,.tile{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:13px;margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{text-align:right;min-height:92px;color:var(--w)}.tile span{font-size:23px;display:block}.tile b{display:block}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--t),var(--o));color:#10202b;font-weight:900;flex-shrink:0}.btn{border:0;border-radius:11px;background:var(--p2);color:var(--w);padding:10px 13px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(120deg,#20c8bb,#168e9a);color:#06272b}.orange{background:var(--o);color:#321b0c}.danger{background:#562b3a}.field{width:100%;padding:12px;border-radius:11px;border:1px solid var(--l);background:#111b2c;color:white;margin:5px 0;font:inherit}textarea.field{min-height:85px}.formrow{display:flex;gap:7px}.formrow>*{min-width:0;flex:1}.title{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 10px}.posttext{white-space:pre-wrap;line-height:1.8;margin:12px 0}.actions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--l);padding-top:9px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#111a2bf5;border-top:1px solid var(--l);z-index:8}.nav{max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 3px}.nav button{background:none;color:var(--m);font-size:11px;padding:5px}.nav button span{display:block;font-size:20px}.nav button.active{color:var(--t);font-weight:900}.toast{display:none;position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#fff;color:#172033;padding:11px 15px;border-radius:12px;z-index:20;max-width:90%}.empty{text-align:center;color:var(--m);padding:22px}.stat{background:#111c2e;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;color:var(--t);font-size:20px}.product{display:flex;align-items:center;gap:12px}.prodicon{font-size:28px;background:var(--p2);border-radius:12px;padding:12px}.storybar{display:flex;gap:12px;overflow:auto}.story{text-align:center;min-width:60px;font-size:12px}.story .avatar{margin:auto auto 5px;width:52px;height:52px;border:2px solid var(--t)}.player{display:flex;justify-content:space-between;background:#111c2e;padding:10px;border-radius:10px;margin:7px 0}
+</style></head><body><div class="app">
+<header><div class="brand"><span class="logo">س</span>سَنَد <small style="display:block;font-size:10px;font-weight:400">قريبين من بعض</small></div><div class="coins">🪙 <b id="headCoins">1200</b></div></header>
+<main>
+<section class="page active" id="home"><div class="hero"><h2>هلا بيك في سَنَد 👋</h2>مكان يجمع الأصدقاء والونسة والتحديات<p class="muted">نسخة تجريبية تحفظ بياناتك على هذا الجهاز.</p></div><div class="storybar" id="stories"></div><div class="title"><b>استكشف سند</b></div><div class="grid">
+<button class="tile" data-go="posts"><span>📝</span><b>المنشورات</b><small>شارك أفكارك</small></button><button class="tile" data-go="rooms"><span>🎙️</span><b>الغرف</b><small>دردشة</small></button><button class="tile" data-go="store"><span>🛍️</span><b>المتجر</b><small>منتجات</small></button><button class="tile" data-go="friends"><span>🤝</span><b>الأصدقاء</b><small>تواصل</small></button><button class="tile" data-go="game"><span>🎮</span><b>لعبة الاختيار</b><small>تحدي</small></button><button class="tile" data-go="wallet"><span>🪙</span><b>المحفظة</b><small>رصيدك</small></button></div><div class="title"><b>آخر المنشورات</b><button class="btn" data-go="posts">عرض الكل</button></div><div id="homePosts"></div></section>
+<section class="page" id="posts"><div class="title"><b>المنشورات</b></div><div class="card"><textarea id="postInput" class="field" placeholder="شنو تحب تشارك؟"></textarea><button class="btn primary" id="publish" style="width:100%">نشر المنشور</button></div><div id="postsList"></div></section>
+<section class="page" id="rooms"><div class="title"><b>الغرف</b><small>تجريبية محلية</small></div><div class="card"><b>إنشاء غرفة</b><input id="roomName" class="field" placeholder="اسم الغرفة"><div class="formrow"><select id="roomType" class="field"><option>عامة</option><option>خاصة</option></select><button class="btn primary" id="createRoom">إنشاء</button></div></div><div id="roomsList"></div><div id="roomDetail"></div></section>
+<section class="page" id="store"><div class="title"><b>متجر سند</b><button class="btn orange" id="openPurchases">📦 مشترياتي</button></div><small>شراء بالنقاط التجريبية</small><div id="purchasesPanel" style="display:none"></div><div class="card"><b>إضافة منتج</b><input id="productName" class="field" placeholder="اسم المنتج"><div class="formrow"><input id="productPrice" type="number" min="1" class="field" placeholder="السعر بالنقاط"><input id="productEmoji" class="field" placeholder="رمز 📦"></div><button class="btn primary" id="addProduct" style="width:100%">إضافة</button></div><div id="productsList"></div></section>
+<section class="page" id="friends"><div class="title"><b>الأصدقاء</b></div><input id="friendSearch" class="field" placeholder="ابحث عن صديق"><div id="suggestions"></div><div class="title"><b>أصدقائي</b></div><div id="myFriends"></div></section>
+<section class="page" id="wallet"><div class="hero"><small>رصيدك الحالي</small><h2>🪙 <span id="walletCoins">1200</span> نقطة</h2><small>رصيد تجريبي داخل هذا المتصفح</small></div><div class="grid"><div class="stat"><b id="earned">0</b><small>مستلم</small></div><div class="stat"><b id="spent">0</b><small>مصروف</small></div></div><button class="btn orange" id="requestBalance" style="width:100%;margin-top:12px">📲 طلب شراء رصيد</button><div class="title"><b>سجل الحركات</b></div><div id="transactions"></div></section>
+<section class="page" id="game"><div class="title"><b>🎮 لعبة الاختيار</b><small>تجريبية</small></div><div class="card"><p>أربعة لاعبين، دخول كل لاعب 500 نقطة، والجولات كل 5 ثوانٍ. الفائز يحصل على 1800 نقطة افتراضية.</p><div class="grid"><div class="stat"><b>4</b><small>لاعبين</small></div><div class="stat"><b>500</b><small>الدخول</small></div></div><hr><div id="gamePlayers"></div><button class="btn primary" id="joinGame" style="width:100%">ادخل اللعبة (500 نقطة)</button><button class="btn orange" id="startGame" style="width:100%;margin-top:8px">ابدأ الجولة</button><p id="gameStatus" class="muted">بانتظار اللاعبين.</p></div></section>
+<section class="page" id="profile"><div class="title"><b>ملفي الشخصي</b></div><div class="card" style="text-align:center"><div class="avatar" id="profileAvatar" style="margin:auto;width:70px;height:70px;font-size:25px">س</div><h2 id="profileName">مستخدم سند</h2><p id="profileBio" class="muted"></p></div><div class="card"><b>تعديل الملف</b><input id="editName" class="field" placeholder="الاسم"><input id="editAvatar" class="field" placeholder="رمز الصورة"><textarea id="editBio" class="field" placeholder="نبذة عنك"></textarea><button class="btn primary" id="saveProfile" style="width:100%">حفظ التعديلات</button></div><div class="card"><button class="btn danger" id="reset" style="width:100%">إعادة ضبط التطبيق</button><small>يحذف بيانات النسخة التجريبية من هذا الجهاز.</small></div></section>
+</main></div>
+<nav class="bottom"><div class="nav"><button class="active" data-go="home"><span>🏠</span>الرئيسية</button><button data-go="posts"><span>📝</span>المنشورات</button><button data-go="rooms"><span>🎙️</span>الغرف</button><button data-go="store"><span>🛍️</span>المتجر</button><button data-go="profile"><span>👤</span>حسابي</button></div></nav><div class="toast" id="toast"></div>
+<script>
+(()=>{'use strict';
+const KEY='sanad_rebuild_v1',defaults={coins:1200,name:'مستخدم سند',avatar:'س',bio:'أهلاً بكم في حسابي',posts:[],products:[{id:1,name:'سماعة لاسلكية',price:250,emoji:'🎧'},{id:2,name:'ساعة ذكية',price:400,emoji:'⌚'},{id:3,name:'غطاء هاتف',price:100,emoji:'📱'}],rooms:[{id:1,name:'غرفة الأصدقاء',type:'عامة',messages:[]}],transactions:[],friends:[],orders:[],contact:{phone:'',address:''},earned:0,spent:0};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};['posts','products','rooms','transactions','friends','orders'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]})}catch(e){data={...defaults}}
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('تعذر الحفظ في المتصفح')}}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2200)}
+function header(){$('headCoins').textContent=data.coins;$('walletCoins').textContent=data.coins}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));render();scrollTo(0,0)}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+function cash(n,why){data.coins+=n;if(n>0)data.earned+=n;else data.spent-=n;data.transactions.unshift({amount:n,why,date:new Date().toLocaleString('ar-IQ')});save();renderWallet();header()}
+function postHTML(p){return `<div class="card"><div class="row"><div class="avatar">${esc(p.avatar)}</div><div><b>${esc(p.name)}</b><div class="muted">${esc(p.date)}</div></div></div><div class="posttext">${esc(p.text)}</div><div class="actions"><button class="btn like" data-id="${p.id}">❤️ ${p.likes||0}</button><button class="btn comment" data-id="${p.id}">💬 تعليق ${p.comments.length}</button>${p.mine?`<button class="btn danger del" data-id="${p.id}">حذف</button>`:''}</div>${p.comments.map(c=>`<p class="muted">↳ ${esc(c)}</p>`).join('')}</div>`}
+function renderPosts(){let a=[...data.posts].reverse();$('postsList').innerHTML=a.map(postHTML).join('')||'<div class="empty">ماكو منشورات بعد.</div>';$('homePosts').innerHTML=a.slice(0,2).map(postHTML).join('')||'<div class="empty">ابدأ أول منشور.</div>'}
+$('publish').onclick=()=>{let v=$('postInput').value.trim();if(!v)return toast('اكتب منشورك أولاً');data.posts.push({id:Date.now(),text:v,name:data.name,avatar:data.avatar,date:new Date().toLocaleString('ar-IQ'),likes:0,comments:[],mine:true});$('postInput').value='';save();renderPosts();toast('تم نشر المنشور')};
+$('postsList').onclick=e=>{let b=e.target.closest('button');if(!b)return;let p=data.posts.find(x=>x.id==b.dataset.id);if(!p)return;if(b.classList.contains('like'))p.likes++;if(b.classList.contains('comment')){let c=prompt('اكتب تعليقك');if(c?.trim())p.comments.push(c.trim())}if(b.classList.contains('del')){if(!confirm('تحذف المنشور؟'))return;data.posts=data.posts.filter(x=>x.id!=p.id)}save();renderPosts()};
+function renderRooms(){$('roomsList').innerHTML=data.rooms.map(r=>`<div class="card row between"><div><b>🎙️ ${esc(r.name)}</b><div class="muted">${esc(r.type)}</div></div><button class="btn primary enterRoom" data-id="${r.id}">دخول</button></div>`).join('')||'<div class="empty">لا توجد غرف بعد.</div>'}
+$('createRoom').onclick=()=>{let n=$('roomName').value.trim();if(!n)return toast('اكتب اسم الغرفة');data.rooms.push({id:Date.now(),name:n,type:$('roomType').value,messages:[]});$('roomName').value='';save();renderRooms();toast('تم إنشاء الغرفة')};
+$('roomsList').onclick=e=>{let b=e.target.closest('.enterRoom');if(!b)return;let r=data.rooms.find(x=>x.id==b.dataset.id);$('roomDetail').innerHTML=`<div class="card"><div class="row between"><b>${esc(r.name)}</b><button class="btn" id="leave">خروج</button></div><small>الدردشة محلية وليست صوتاً حقيقياً أو متعددة الأجهزة.</small><div id="msgs">${r.messages.map(m=>`<p class="muted"><b>${esc(m.n)}:</b> ${esc(m.t)}</p>`).join('')}</div><div class="formrow"><input id="msg" class="field" placeholder="رسالة"><button id="send" class="btn primary">إرسال</button></div><button id="mic" class="btn" style="width:100%">🎤 المايك التجريبي</button></div>`;$('leave').onclick=()=>$('roomDetail').innerHTML='';$('send').onclick=()=>{let v=$('msg').value.trim();if(!v)return;r.messages.push({n:data.name,t:v});save();$('msgs').innerHTML=r.messages.map(m=>`<p class="muted"><b>${esc(m.n)}:</b> ${esc(m.t)}</p>`).join('');$('msg').value=''};$('mic').onclick=()=>toast('الصوت الحقيقي يحتاج خادم اتصال')};
+function renderStore(){$('productsList').innerHTML=data.products.map(p=>`<div class="card product"><div class="prodicon">${esc(p.emoji)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">🪙 ${p.price} نقطة</div></div><button class="btn primary buy" data-id="${p.id}">شراء</button></div>`).join('')||'<div class="empty">المتجر فارغ</div>'}
+$('addProduct').onclick=()=>{let n=$('productName').value.trim(),p=Number($('productPrice').value),em=$('productEmoji').value.trim()||'📦';if(!n||p<1||!Number.isFinite(p))return toast('أدخل الاسم والسعر');data.products.push({id:Date.now(),name:n,price:p,emoji:em});$('productName').value=$('productPrice').value=$('productEmoji').value='';save();renderStore();toast('تمت إضافة المنتج')};
+$('productsList').onclick=e=>{let b=e.target.closest('.buy');if(!b)return;let p=data.products.find(x=>x.id==b.dataset.id);if(!p)return;if(data.coins<p.price)return toast('رصيدك لا يكفي');let phone=prompt('اكتب رقم موبايلك لاستلام الطلب:');if(!phone||!phone.trim())return toast('رقم الموبايل مطلوب');let address=prompt('اكتب عنوان التوصيل:');if(!address||!address.trim())return toast('عنوان التوصيل مطلوب');if(!confirm(`تأكيد طلب ${p.name} مقابل ${p.price} نقطة؟`))return;cash(-p.price,'طلب شراء '+p.name);data.orders.unshift({id:Date.now(),kind:'product',name:p.name,price:p.price,phone:phone.trim(),address:address.trim(),status:'pending',date:new Date().toLocaleString('ar-IQ')});data.contact={phone:phone.trim(),address:address.trim()};save();renderPurchases();toast('تم إرسال الطلب، بانتظار موافقة الإدارة');};
 
-<div class="card" id="auth">
-<h2>إنشاء حساب أو تسجيل الدخول</h2>
-<input id="name" placeholder="اسمك">
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button id="register">إنشاء حساب</button>
-<button id="login" class="secondary">تسجيل الدخول</button>
-<div id="status">أهلاً بك في سند ❤️</div>
-</div>
+function renderPurchases(){
+ const panel=$('purchasesPanel');if(!panel)return;
+ panel.innerHTML=`<div class="card"><div class="row between"><b>مشترياتي وطلباتي</b><button class="btn" id="closePurchases">إغلاق</button></div><small>الطلبات تبقى معلّقة إلى أن توافق عليها الإدارة.</small></div>`+
+ (data.orders.length?data.orders.map(o=>`<div class="card"><div class="row between"><b>${o.kind==='balance'?'طلب رصيد':'📦 '+esc(o.name)}</b><span class="pill">${o.status==='approved'?'✅ تمت الموافقة':'⏳ بانتظار الموافقة'}</span></div><p class="muted">التاريخ: ${esc(o.date)}</p><p class="muted">رقم الموبايل: ${esc(o.phone)}</p>${o.kind==='product'?`<p class="muted">العنوان: ${esc(o.address)}</p><b>السعر: ${o.price} نقطة</b>`:`<b>الرصيد المطلوب: ${o.amount} نقطة</b>`}${o.status==='pending'?`<button class="btn primary approveOrder" data-id="${o.id}" style="width:100%;margin-top:10px">موافقة الإدارة (تجريبي)</button>`:`<p style="color:var(--t);font-weight:800;margin-bottom:0">✔ تمت الموافقة على الطلب</p>`}</div>`).join(''):'<div class="empty">ما عندك طلبات حالياً.</div>');
+ $('closePurchases').onclick=()=>{panel.style.display='none'};
+ panel.querySelectorAll('.approveOrder').forEach(b=>b.onclick=()=>{const o=data.orders.find(x=>x.id==b.dataset.id);if(!o||o.status!=='pending')return;o.status='approved';if(o.kind==='balance')cash(o.amount,'إضافة رصيد بعد الموافقة');save();renderPurchases();toast('تمت الموافقة على الطلب')});
+}
+$('openPurchases').onclick=()=>{const panel=$('purchasesPanel');panel.style.display=panel.style.display==='none'?'block':'none';renderPurchases()};
+$('requestBalance').onclick=()=>{let amount=Number(prompt('كم نقطة تريد تشتري؟'));if(!Number.isFinite(amount)||amount<1)return toast('أدخل كمية صحيحة');let phone=prompt('اكتب رقم موبايلك فقط لطلب الرصيد:');if(!phone||!phone.trim())return toast('رقم الموبايل مطلوب');data.orders.unshift({id:Date.now(),kind:'balance',amount:Math.floor(amount),phone:phone.trim(),status:'pending',date:new Date().toLocaleString('ar-IQ')});save();toast('تم إرسال طلب الرصيد وبانتظار الموافقة');};
 
-<div class="card" id="home">
-<h2>أهلاً بك في سَنَد ❤️</h2>
-<p id="welcome"></p>
-<p>تم تسجيل دخولك بنجاح.</p>
-<button class="secondary" id="logout">تسجيل الخروج</button>
-</div>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, onAuthStateChanged,
- signOut, updateProfile
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
- getFirestore, doc, setDoc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyBOdTv6H4xKVlCuPnfXV22u26IWUuILPEU",
- authDomain: "sanad-3970a.firebaseapp.com",
- projectId: "sanad-3970a",
- storageBucket: "sanad-3970a.firebasestorage.app",
- messagingSenderId: "271383228365",
- appId: "1:271383228365:web:4116f0a047873e6caade84",
- measurementId: "G-RLGKWWKZJY"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const status = document.getElementById("status");
-const showMessage = (message) => status.textContent = message;
-
-document.getElementById("register").onclick = async () => {
- const name = document.getElementById("name").value.trim();
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- if (!name || !email || password.length < 6) {
-  showMessage("اكتب الاسم والبريد وكلمة مرور من 6 أحرف على الأقل");
-  return;
- }
- try {
-  showMessage("جاري إنشاء الحساب...");
-  const result = await createUserWithEmailAndPassword(auth,email,password);
-  await updateProfile(result.user,{displayName:name});
-  await setDoc(doc(db,"users",result.user.uid),{
-   name,email,createdAt:serverTimestamp()
-  });
-  showMessage("تم إنشاء الحساب بنجاح ❤️");
- } catch(error) {
-  showMessage("حدث خطأ: "+error.message);
- }
-};
-
-document.getElementById("login").onclick = async () => {
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- try {
-  showMessage("جاري تسجيل الدخول...");
-  await signInWithEmailAndPassword(auth,email,password);
- } catch(error) {
-  showMessage("تعذر الدخول: "+error.message);
- }
-};
-
-document.getElementById("logout").onclick = () => signOut(auth);
-
-onAuthStateChanged(auth,user => {
- document.getElementById("auth").style.display = user ? "none" : "block";
- document.getElementById("home").style.display = user ? "block" : "none";
- if(user) document.getElementById("welcome").textContent =
-  "مرحباً "+(user.displayName || user.email);
-});
-</script>
-</body>
-</html>
+const people=['علي','محمد','حسن','مصطفى'];function renderFriends(){$('suggestions').innerHTML=people.filter(n=>n.includes($('friendSearch').value||'')).map(n=>`<div class="card row between"><b>👤 ${n}</b><button class="btn primary add" data-name="${n}">${data.friends.includes(n)?'مضاف':'إضافة'}</button></div>`).join('');$('myFriends').innerHTML=data.friends.map(n=>`<div class="card">🤝 ${esc(n)}</div>`).join('')||'<div class="empty">ما عندك أصدقاء مضافين بعد</div>'}
+$('friendSearch').oninput=renderFriends;$('suggestions').onclick=e=>{let b=e.target.closest('.add');if(!b)return;if(data.friends.includes(b.dataset.name))return toast('مضاف مسبقاً');data.friends.push(b.dataset.name);save();renderFriends();toast('تمت الإضافة')};
+function renderWallet(){$('walletCoins').textContent=data.coins;$('earned').textContent=data.earned;$('spent').textContent=data.spent;$('transactions').innerHTML=data.transactions.map(t=>`<div class="card row between"><div><b>${esc(t.why)}</b><div class="muted">${esc(t.date)}</div></div><b>${t.amount>0?'+':''}${t.amount}</b></div>`).join('')||'<div class="empty">لا توجد حركات</div>'}
+function renderProfile(){$('profileName').textContent=data.name;$('profileBio').textContent=data.bio;$('profileAvatar').textContent=data.avatar;$('editName').value=data.name;$('editBio').value=data.bio;$('editAvatar').value=data.avatar}
+$('saveProfile').onclick=()=>{data.name=$('editName').value.trim()||'مستخدم سند';data.bio=$('editBio').value.trim();data.avatar=$('editAvatar').value.trim()||'س';save();renderProfile();renderPosts();toast('تم حفظ الملف')};
+$('reset').onclick=()=>{if(confirm('تحذف كل بيانات سند؟')){localStorage.removeItem(KEY);location.reload()}};
+$('stories').innerHTML=[['أنت','＋'],['علي','ع'],['محمد','م'],['حسن','ح']].map(x=>`<div class="story"><div class="avatar">${x[1]}</div>${x[0]}</div>`).join('');
+let players=[],joined=false,timer=null;function renderGame(){$('gamePlayers').innerHTML=players.map(p=>`<div class="player"><b>${esc(p.name)}</b><span>${p.alive?'داخل':'خرج'}</span></div>`).join('')||'<div class="empty">بانتظار اللاعبين</div>'}
+$('joinGame').onclick=()=>{if(joined)return toast('أنت داخل اللعبة');if(data.coins<500)return toast('تحتاج 500 نقطة');cash(-500,'دخول لعبة الاختيار');players=[{name:data.name,alive:true},{name:'علي (تجريبي)',alive:true},{name:'محمد (تجريبي)',alive:true},{name:'حسن (تجريبي)',alive:true}];joined=true;renderGame();toast('دخلت اللعبة التجريبية')};
+$('startGame').onclick=()=>{if(!joined)return toast('ادخل اللعبة أولاً');if(timer)return toast('الجولة بدأت');let round=0;$('gameStatus').textContent='بدأت الجولة، كل 5 ثوانٍ يخرج لاعب';timer=setInterval(()=>{round++;let alive=players.filter(p=>p.alive);if(alive.length<=1){clearInterval(timer);timer=null;let w=alive[0];if(w.name===data.name){cash(1800,'جائزة الفوز');$('gameStatus').textContent='مبروك فزت بـ1800 نقطة 🎉'}else $('gameStatus').textContent='الفائز: '+w.name;players=[];joined=false;renderGame();return}let out=alive[Math.floor(Math.random()*alive.length)];out.alive=false;renderGame();$('gameStatus').textContent='الجولة '+round+' — خرج '+out.name;},5000)};
+function render(){header();renderPosts();renderRooms();renderStore();renderPurchases();renderFriends();renderWallet();renderProfile();renderGame()}render();
+})();
+</script></body></html>
